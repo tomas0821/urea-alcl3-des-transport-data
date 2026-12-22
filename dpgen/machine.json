@@ -1,0 +1,95 @@
+{
+  "_comment": "DP-GEN machine config for UCR HPC cluster (SLURM, localhost).",
+  "_comment2": "UCR SLURM requires 'srun' in the main script text. dpdispatcher puts",
+  "_comment3": "commands in a sourced secondary script, so we add a dummy srun to prepend_script.",
+  "deepmd_version": "3.0.1",
+  "train_machine": {
+    "batch_type": "Slurm",
+    "context_type": "local",
+    "local_root": "./",
+    "remote_root": "/home/tomas.rojas_s/Lammps/dpgen"
+  },
+  "train_resources": {
+    "number_node": 1,
+    "cpu_per_node": 1,
+    "gpu_per_node": 1,
+    "queue_name": "gpu",
+    "group_size": 1,
+    "custom_flags": [
+      "#SBATCH --cpus-per-task=8",
+      "#SBATCH --time=23:00:00",
+      "#SBATCH --mem=32G"
+    ],
+    "source_list": [
+      "/home/tomas.rojas_s/bin/miniforge3/etc/profile.d/conda.sh"
+    ],
+    "prepend_script": [
+      "conda activate deepmd-gpu",
+      "export OMP_NUM_THREADS=8",
+      "srun --exact -n 1 true"
+    ]
+  },
+  "train_command": "srun --exact -n 1 --gpus=1 -c 8 /home/tomas.rojas_s/bin/miniforge3/envs/deepmd-gpu/bin/dp",
+  "model_devi_machine": {
+    "batch_type": "Slurm",
+    "context_type": "local",
+    "local_root": "./",
+    "remote_root": "/home/tomas.rojas_s/Lammps/dpgen"
+  },
+  "model_devi_resources": {
+    "number_node": 1,
+    "cpu_per_node": 1,
+    "gpu_per_node": 0,
+    "queue_name": "shared",
+    "group_size": 1,
+    "custom_flags": [
+      "#SBATCH --cpus-per-task=4",
+      "#SBATCH --time=06:00:00",
+      "#SBATCH --mem=4G"
+    ],
+    "source_list": [
+      "/home/tomas.rojas_s/bin/miniforge3/etc/profile.d/conda.sh"
+    ],
+    "prepend_script": [
+      "conda activate deepmd",
+      "export OMP_NUM_THREADS=4",
+      "srun --exact -n 1 true"
+    ]
+  },
+  "model_devi_command": "srun --exact -n 1 -c 4 /home/tomas.rojas_s/bin/miniforge3/envs/deepmd/bin/lmp_mpi -in input.lammps",
+  "fp_machine": {
+    "batch_type": "Slurm",
+    "context_type": "local",
+    "local_root": "./",
+    "remote_root": "/home/tomas.rojas_s/Lammps/dpgen"
+  },
+  "fp_resources": {
+    "_comment": "2026-09-09: mpi partition QOS requires a full 64-CPU node; 4 concurrent QE tasks x 16 ranks (para_deg=4). Job memory per-node (--mem) because the loop job exports SLURM_MEM_PER_NODE; each srun step --mem=30G. QE recipe = gnu15+openmpi5+qe/7.5-cpu with srun --mpi=pmix (qe/7.5-cpu loads pmix/4.2.9). qe/7.3.1-cpu under srun --mpi=pmix silently runs N SERIAL copies ('running on 1 processors') -- this also affected the Aug 2026 DES AIMD runs.",
+    "number_node": 1,
+    "cpu_per_node": 64,
+    "gpu_per_node": 0,
+    "queue_name": "mpi",
+    "group_size": 20,
+    "para_deg": 4,
+    "custom_flags": [
+      "#SBATCH --time=06:00:00",
+      "#SBATCH --mem=128G"
+    ],
+    "module_purge": true,
+    "module_list": [
+      "gnu15",
+      "openmpi5",
+      "qe/7.5-cpu"
+    ],
+    "source_list": [],
+    "prepend_script": [
+      "unset SLURM_MEM_PER_NODE SLURM_MEM_PER_GPU",
+      "export OMP_NUM_THREADS=1",
+      "srun --exact -n 1 true"
+    ]
+  },
+  "fp_command": "srun --mpi=pmix --exact -n 16 -c 1 --mem=30G /opt/ohpc/pub/apps/qe-7.5-cpu/bin/pw.x -npool 1 -in input",
+  "model_devi_group_size": 1,
+  "fp_group_size": 20,
+  "_comment_step2_2026-12-06": "model_devi: group_size 2->1 and time 3h->6h, because step-2 explorations are 100k-200k steps (~2-4 h each at ~14 steps/s on 4 cores; iters 11-33 were 20k steps, ~25 min). Nothing else changed."
+}

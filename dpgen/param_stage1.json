@@ -1,0 +1,1007 @@
+{
+    "_comment": "DP-GEN for urea/AlCl3 DES, compositions 1:1.3 and 1:1.5",
+    "_comment_iter5_refine_2026-09-13": "iters 5-6 added to fix 1-1.3_T1200 (sys_idx 2): in iter4, 5000/5005 sampled frames for this system landed in rest_failed (model_devi_f > trust_hi=1.0, i.e. trajectory blows past the window entirely) vs only 34/5005 rest_failed for 1-1.5_T700 in the same iteration -> system 2 got ZERO new fp labels in iter4, leaving its worst-force-regime gap unaddressed. Root cause looks like the same MD-collapse pattern seen in iter0 (comment below): NVT exploration overshoots trust_hi almost immediately instead of dwelling in the useful [0.25,1.0] band. Fix: shorten nsteps + raise trj_freq for the weak systems so more frames are sampled *before* collapse, rather than loosening trust_hi (which previously caused 14% QE SCF failures on unphysical geometries). Do NOT touch trust_lo/trust_hi.",
+    "_comment_init_data_fix_2026-09-13": "init_data_prefix switched training_data_v2 -> training_data_v3: the live run had silently been retraining on the retracted, buggy-extraction seed set this whole time (still true as of the stale iter.000005/00.train generated 2026-09-12, before the extraction-bug fix). fp-labeled candidate data from iters 0-4 is unaffected (QE single-point calcs, no trajectory parsing involved) and is kept as-is; only the AIMD seed set is swapped. iter.000005's old scaffolding (built against v2) was moved aside to iter.000005.stale_v2_bak and record.dpgen rolled back to '4 8' so make_train reruns cleanly against v3.",
+    "_comment_iter7_refine_2026-09-14": "iters 7-8 added to fix the 1:1.5 family (sys_idx 3,4,5). model_v4.pb (from iter.000007's retrain) was independently stress-tested with a standalone 30-combo (6 systems x 5 temps, 500 fs each) committee-disagreement sweep outside the normal dp-test pipeline, run via ~/Lammps/model_v4_devi_check/. Result: 1:1.3 systems behaved as expected (0-9% of frames over trust_hi, worse at higher T). 1:1.5 systems blew past trust_hi=1.0 within the first ~0.1-0.15 ps of EVERY run regardless of temperature (even T700/900/1200, which are in-training) and stayed there -- 84-91% of frames 'failed' at all 5 temps for all 3 systems. Confirmed via iter.000004's own historical model_devi.out for system 3 (1:1.5_T700, using the OLD pre-refinement committee) that this is NOT new -- same runaway pattern (max_devi_f 4-5.6 eV/A) was already present back then, meaning DP-GEN's fp step has likely been silently discarding most 1:1.5 candidates as rest_failed every iteration of this entire project, the same pathology found and fixed for 1-1.3_T1200 in iters 5-6, just broader (all 3 temps, not just T1200) and more severe (escape in ~0.1 ps vs ~0.1-0.5 ps for 1.3). dp-test's good RMSE for 1:1.5-T700 reflects fit quality on the AIMD-derived equilibrium frames in training_data_v3 only -- it says nothing about configurations reachable via free MD dynamics, which is exactly what this sweep checks and the earlier per-system RMSE table missed.",
+    "_comment_fp_task_max_2026-09-14": "fp_task_max raised 50->120 (previously only claimed in the iter5 comment but never actually applied -- fp_task_max is a top-level fp-stage parameter, not settable per model_devi job, so iters 5-6 silently ran at the default 50 despite 1000+ in-window candidates being available each iteration). Applies globally to all future iterations, not just the 1:1.5 fix.",
+    "type_map": [
+        "Al",
+        "C",
+        "Cl",
+        "H",
+        "N",
+        "O"
+    ],
+    "mass_map": [
+        26.982,
+        12.011,
+        35.453,
+        1.008,
+        14.007,
+        15.999
+    ],
+    "init_data_prefix": "/home/tomas.rojas_s/Lammps/aimd_newcells/training_data_v3",
+    "init_data_sys": [
+        "1-1.3_T700",
+        "1-1.3_T900",
+        "1-1.3_T1200",
+        "1-1.5_T700",
+        "1-1.5_T900",
+        "1-1.5_T1200"
+    ],
+    "init_batch_size": [
+        8,
+        8,
+        8,
+        8,
+        8,
+        8
+    ],
+    "sys_configs_prefix": "/home/tomas.rojas_s/Lammps/dpgen",
+    "sys_configs": [
+        [
+            "structs/1-1.3_T700.lmp"
+        ],
+        [
+            "structs/1-1.3_T900.lmp"
+        ],
+        [
+            "structs/1-1.3_T1200.lmp"
+        ],
+        [
+            "structs/1-1.5_T700.lmp"
+        ],
+        [
+            "structs/1-1.5_T900.lmp"
+        ],
+        [
+            "structs/1-1.5_T1200.lmp"
+        ]
+    ],
+    "sys_batch_size": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+    ],
+    "numb_models": 4,
+    "default_training_param": {
+        "_comment": "dpgen fills training_data.systems; do NOT put it here",
+        "model": {
+            "descriptor": {
+                "type": "se_e2_a",
+                "rcut": 6.0,
+                "rcut_smth": 5.0,
+                "sel": [
+                    15,
+                    12,
+                    28,
+                    32,
+                    18,
+                    12
+                ],
+                "neuron": [
+                    25,
+                    50,
+                    100
+                ],
+                "resnet_dt": false,
+                "axis_neuron": 16,
+                "seed": 1
+            },
+            "fitting_net": {
+                "neuron": [
+                    240,
+                    240,
+                    240
+                ],
+                "resnet_dt": true,
+                "seed": 1
+            }
+        },
+        "learning_rate": {
+            "type": "exp",
+            "decay_steps": 5000,
+            "start_lr": 0.001,
+            "stop_lr": 3.51e-08
+        },
+        "loss": {
+            "type": "ener",
+            "start_pref_e": 0.02,
+            "limit_pref_e": 2,
+            "start_pref_f": 1000,
+            "limit_pref_f": 1,
+            "start_pref_v": 0,
+            "limit_pref_v": 0
+        },
+        "training": {
+            "training_data": {
+                "batch_size": "auto"
+            },
+            "numb_steps": 300000,
+            "seed": 42,
+            "disp_file": "lcurve.out",
+            "disp_freq": 1000,
+            "save_freq": 50000,
+            "save_ckpt": "model.ckpt",
+            "disp_training": true,
+            "time_training": true
+        }
+    },
+    "_comment_reuse": "from iter 1 onward, continue training from previous model for 100k more steps",
+    "training_reuse_iter": 1,
+    "training_reuse_stop_batch": 100000,
+    "training_reuse_old_ratio": 0.9,
+    "model_devi_dt": 2.5e-05,
+    "model_devi_skip": 0,
+    "model_devi_f_trust_lo": 0.25,
+    "model_devi_f_trust_hi": 1.0,
+    "model_devi_jobs": [
+        {
+            "_comment": "iter 0: explore at AIMD temperatures only, short runs",
+            "sys_idx": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5
+            ],
+            "trj_freq": 50,
+            "ensemble": "nvt",
+            "dt": 2.5e-05,
+            "nsteps": 10000,
+            "temps": [
+                700,
+                900,
+                1200
+            ],
+            "press": [
+                0
+            ]
+        },
+        {
+            "_comment": "iter 1+: include production temperatures 300 and 500 K, longer runs",
+            "sys_idx": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5
+            ],
+            "trj_freq": 50,
+            "ensemble": "nvt",
+            "dt": 2.5e-05,
+            "nsteps": 20000,
+            "temps": [
+                300,
+                500,
+                700,
+                900,
+                1200
+            ],
+            "press": [
+                0
+            ]
+        },
+        {
+            "_comment": "iter 2+: longer exploration",
+            "sys_idx": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5
+            ],
+            "trj_freq": 50,
+            "ensemble": "nvt",
+            "dt": 2.5e-05,
+            "nsteps": 50000,
+            "temps": [
+                300,
+                500,
+                700,
+                900,
+                1200
+            ],
+            "press": [
+                0
+            ]
+        },
+        {
+            "_comment": "iter 3+: same as iter 2",
+            "sys_idx": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5
+            ],
+            "trj_freq": 50,
+            "ensemble": "nvt",
+            "dt": 2.5e-05,
+            "nsteps": 50000,
+            "temps": [
+                300,
+                500,
+                700,
+                900,
+                1200
+            ],
+            "press": [
+                0
+            ]
+        },
+        {
+            "_comment": "iter 4: same as iter 3 -- this is the iteration where sys_idx 2 (1-1.3_T1200) went 5000/5005 rest_failed, 0 new labels",
+            "sys_idx": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5
+            ],
+            "trj_freq": 50,
+            "ensemble": "nvt",
+            "dt": 2.5e-05,
+            "nsteps": 50000,
+            "temps": [
+                300,
+                500,
+                700,
+                900,
+                1200
+            ],
+            "press": [
+                0
+            ]
+        },
+        {
+            "_comment": "iter 5 (NEW): targeted refinement pass. sys_idx limited to the 1:1.3 family (0,1,2) since 2 shares committee models with 0/1 and both share T1200's high-force regime; nsteps cut 50000->4000 and trj_freq cut 50->10 so we save a frame every 10 steps (0.25 fs) for the first 4000 steps (100 fs) -- dense sampling of the pre-collapse window instead of relying on a single 50000-step run that blows past trust_hi almost immediately and then just sits in rest_failed for the rest of its length. fp_task_max raised to 120 (default fp_task_max=50) so more of the now-larger in-window candidate pool actually gets sent to QE instead of being subsampled away.",
+            "sys_idx": [
+                0,
+                1,
+                2
+            ],
+            "trj_freq": 10,
+            "ensemble": "nvt",
+            "dt": 2.5e-05,
+            "nsteps": 4000,
+            "temps": [
+                700,
+                900,
+                1200
+            ],
+            "press": [
+                0
+            ]
+        },
+        {
+            "_comment": "iter 6 (NEW): repeat iter 5's targeted short/dense exploration with a different LAMMPS velocity seed (dpgen auto-varies seed per task) to get an independent sample of the pre-collapse region for 1:1.3 family -- guards against iter 5 alone just resampling the same trajectory shape.",
+            "sys_idx": [
+                0,
+                1,
+                2
+            ],
+            "trj_freq": 10,
+            "ensemble": "nvt",
+            "dt": 2.5e-05,
+            "nsteps": 4000,
+            "temps": [
+                700,
+                900,
+                1200
+            ],
+            "press": [
+                0
+            ]
+        },
+        {
+            "_comment": "iter 7 (NEW): targeted refinement for the 1:1.5 family (sys_idx 3,4,5) -- see _comment_iter7_refine_2026-09-14 above. All 5 production temps included since the runaway happens at every one of them, not just T1200. nsteps cut 50000->3000 and trj_freq cut 50->5 (sample every 5 steps = 0.125 fs) since the standalone sweep showed 1:1.5 blows past trust_hi within ~0.1-0.15 ps (steps 4000-6000) -- denser, shorter sampling concentrated entirely in that pre/post-escape window instead of a 50000-step run that overshoots almost immediately and spends the other 96% of its length in rest_failed.",
+            "sys_idx": [
+                3,
+                4,
+                5
+            ],
+            "trj_freq": 5,
+            "ensemble": "nvt",
+            "dt": 2.5e-05,
+            "nsteps": 3000,
+            "temps": [
+                300,
+                500,
+                700,
+                900,
+                1200
+            ],
+            "press": [
+                0
+            ]
+        },
+        {
+            "_comment": "iter 8 (NEW): repeat iter 7's targeted short/dense exploration with a different velocity seed for an independent sample of the 1:1.5 pre/post-escape region.",
+            "sys_idx": [
+                3,
+                4,
+                5
+            ],
+            "trj_freq": 5,
+            "ensemble": "nvt",
+            "dt": 2.5e-05,
+            "nsteps": 3000,
+            "temps": [
+                300,
+                500,
+                700,
+                900,
+                1200
+            ],
+            "press": [
+                0
+            ]
+        },
+        {
+            "_comment": "iter 9 (NEW): follow-up refinement for 1:1.5 at T900/T1200 only. The iter7-8 fix (see above) fully resolved T300/T500 (0% failed) for all three 1:1.5 systems and brought T700 in line with 1:1.3's own baseline (~5-15%), confirmed via a standalone 30-combo devi-check sweep against model_v5.pb (iter.000009's retrain). But T900 (18-33% failed) and especially T1200 (29-37% failed) are still meaningfully elevated -- unlike the iter4-era pathology (flat ~85-90% at EVERY temp, model_devi blowing past trust_hi within ~0.1ps and staying there), this failure is spread across the full 500fs window rather than concentrated at onset, suggesting the model still lacks coverage of some recurring high-T configuration rather than a single early escape event. nsteps/trj_freq set to match the exact diagnostic sweep (20000/20) rather than the earlier short/dense iter7-8 window, since the useful signal here is spread throughout the trajectory, not just the first ~100fs.",
+            "sys_idx": [
+                3,
+                4,
+                5
+            ],
+            "trj_freq": 20,
+            "ensemble": "nvt",
+            "dt": 2.5e-05,
+            "nsteps": 20000,
+            "temps": [
+                900,
+                1200
+            ],
+            "press": [
+                0
+            ]
+        },
+        {
+            "_comment": "iter 10 (NEW): repeat iter 9's targeted exploration with a different velocity seed for an independent sample of the 1:1.5 T900/T1200 region.",
+            "sys_idx": [
+                3,
+                4,
+                5
+            ],
+            "trj_freq": 20,
+            "ensemble": "nvt",
+            "dt": 2.5e-05,
+            "nsteps": 20000,
+            "temps": [
+                900,
+                1200
+            ],
+            "press": [
+                0
+            ]
+        },
+        {
+            "_comment": "iter 11 (resumed after a 2-month stall caused by model_devi_jobs running out of entries, not an error): broaden to ALL 6 systems (both compositions) across the full 300-1200K range -- production runs since the Sept pause revealed instability is not limited to 1-1.5 T700/900/1200, it affects nearly every condition above 300K.",
+            "sys_idx": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5
+            ],
+            "trj_freq": 20,
+            "ensemble": "nvt",
+            "dt": 2.5e-05,
+            "nsteps": 20000,
+            "temps": [
+                300,
+                500,
+                700,
+                900,
+                1200
+            ],
+            "press": [
+                0
+            ]
+        },
+        {
+            "_comment": "iter 12: repeat broadened exploration with a different velocity seed for independent sampling.",
+            "sys_idx": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5
+            ],
+            "trj_freq": 20,
+            "ensemble": "nvt",
+            "dt": 2.5e-05,
+            "nsteps": 20000,
+            "temps": [
+                300,
+                500,
+                700,
+                900,
+                1200
+            ],
+            "press": [
+                0
+            ]
+        },
+        {
+            "_comment": "iter 13: repeat broadened exploration with a different velocity seed for independent sampling.",
+            "sys_idx": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5
+            ],
+            "trj_freq": 20,
+            "ensemble": "nvt",
+            "dt": 2.5e-05,
+            "nsteps": 20000,
+            "temps": [
+                300,
+                500,
+                700,
+                900,
+                1200
+            ],
+            "press": [
+                0
+            ]
+        },
+        {
+            "_comment": "iter 14: repeat broadened exploration with a different velocity seed for independent sampling.",
+            "sys_idx": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5
+            ],
+            "trj_freq": 20,
+            "ensemble": "nvt",
+            "dt": 2.5e-05,
+            "nsteps": 20000,
+            "temps": [
+                300,
+                500,
+                700,
+                900,
+                1200
+            ],
+            "press": [
+                0
+            ]
+        },
+        {
+            "_comment": "iter 15: repeat broadened exploration (auto-extended after list exhaustion at iter 15).",
+            "sys_idx": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5
+            ],
+            "trj_freq": 20,
+            "ensemble": "nvt",
+            "dt": 2.5e-05,
+            "nsteps": 20000,
+            "temps": [
+                300,
+                500,
+                700,
+                900,
+                1200
+            ],
+            "press": [
+                0
+            ]
+        },
+        {
+            "_comment": "iter 16: repeat broadened exploration (auto-extended after list exhaustion at iter 15).",
+            "sys_idx": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5
+            ],
+            "trj_freq": 20,
+            "ensemble": "nvt",
+            "dt": 2.5e-05,
+            "nsteps": 20000,
+            "temps": [
+                300,
+                500,
+                700,
+                900,
+                1200
+            ],
+            "press": [
+                0
+            ]
+        },
+        {
+            "_comment": "iter 17: repeat broadened exploration (auto-extended after list exhaustion at iter 15).",
+            "sys_idx": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5
+            ],
+            "trj_freq": 20,
+            "ensemble": "nvt",
+            "dt": 2.5e-05,
+            "nsteps": 20000,
+            "temps": [
+                300,
+                500,
+                700,
+                900,
+                1200
+            ],
+            "press": [
+                0
+            ]
+        },
+        {
+            "_comment": "iter 18: repeat broadened exploration (auto-extended after list exhaustion at iter 15).",
+            "sys_idx": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5
+            ],
+            "trj_freq": 20,
+            "ensemble": "nvt",
+            "dt": 2.5e-05,
+            "nsteps": 20000,
+            "temps": [
+                300,
+                500,
+                700,
+                900,
+                1200
+            ],
+            "press": [
+                0
+            ]
+        },
+        {
+            "_comment": "iter 19: repeat broadened exploration (auto-extended after list exhaustion at iter 15).",
+            "sys_idx": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5
+            ],
+            "trj_freq": 20,
+            "ensemble": "nvt",
+            "dt": 2.5e-05,
+            "nsteps": 20000,
+            "temps": [
+                300,
+                500,
+                700,
+                900,
+                1200
+            ],
+            "press": [
+                0
+            ]
+        },
+        {
+            "_comment": "iter 20: repeat broadened exploration (auto-extended after list exhaustion at iter 15).",
+            "sys_idx": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5
+            ],
+            "trj_freq": 20,
+            "ensemble": "nvt",
+            "dt": 2.5e-05,
+            "nsteps": 20000,
+            "temps": [
+                300,
+                500,
+                700,
+                900,
+                1200
+            ],
+            "press": [
+                0
+            ]
+        },
+        {
+            "_comment": "iter 21: repeat broadened exploration (auto-extended after list exhaustion at iter 15).",
+            "sys_idx": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5
+            ],
+            "trj_freq": 20,
+            "ensemble": "nvt",
+            "dt": 2.5e-05,
+            "nsteps": 20000,
+            "temps": [
+                300,
+                500,
+                700,
+                900,
+                1200
+            ],
+            "press": [
+                0
+            ]
+        },
+        {
+            "_comment": "iter 22: repeat broadened exploration (auto-extended after list exhaustion at iter 15).",
+            "sys_idx": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5
+            ],
+            "trj_freq": 20,
+            "ensemble": "nvt",
+            "dt": 2.5e-05,
+            "nsteps": 20000,
+            "temps": [
+                300,
+                500,
+                700,
+                900,
+                1200
+            ],
+            "press": [
+                0
+            ]
+        },
+        {
+            "_comment": "iter 23: repeat broadened exploration (auto-extended after list exhaustion at iter 15).",
+            "sys_idx": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5
+            ],
+            "trj_freq": 20,
+            "ensemble": "nvt",
+            "dt": 2.5e-05,
+            "nsteps": 20000,
+            "temps": [
+                300,
+                500,
+                700,
+                900,
+                1200
+            ],
+            "press": [
+                0
+            ]
+        },
+        {
+            "_comment": "iter 24: repeat broadened exploration (auto-extended after list exhaustion at iter 15).",
+            "sys_idx": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5
+            ],
+            "trj_freq": 20,
+            "ensemble": "nvt",
+            "dt": 2.5e-05,
+            "nsteps": 20000,
+            "temps": [
+                300,
+                500,
+                700,
+                900,
+                1200
+            ],
+            "press": [
+                0
+            ]
+        },
+        {
+            "_comment": "iter 25: repeat broadened exploration (auto-extended after list exhaustion at iter 25).",
+            "sys_idx": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5
+            ],
+            "trj_freq": 20,
+            "ensemble": "nvt",
+            "dt": 2.5e-05,
+            "nsteps": 20000,
+            "temps": [
+                300,
+                500,
+                700,
+                900,
+                1200
+            ],
+            "press": [
+                0
+            ]
+        },
+        {
+            "_comment": "iter 26: repeat broadened exploration (auto-extended after list exhaustion at iter 25).",
+            "sys_idx": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5
+            ],
+            "trj_freq": 20,
+            "ensemble": "nvt",
+            "dt": 2.5e-05,
+            "nsteps": 20000,
+            "temps": [
+                300,
+                500,
+                700,
+                900,
+                1200
+            ],
+            "press": [
+                0
+            ]
+        },
+        {
+            "_comment": "iter 27: repeat broadened exploration (auto-extended after list exhaustion at iter 25).",
+            "sys_idx": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5
+            ],
+            "trj_freq": 20,
+            "ensemble": "nvt",
+            "dt": 2.5e-05,
+            "nsteps": 20000,
+            "temps": [
+                300,
+                500,
+                700,
+                900,
+                1200
+            ],
+            "press": [
+                0
+            ]
+        },
+        {
+            "_comment": "iter 28: repeat broadened exploration (auto-extended after list exhaustion at iter 25).",
+            "sys_idx": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5
+            ],
+            "trj_freq": 20,
+            "ensemble": "nvt",
+            "dt": 2.5e-05,
+            "nsteps": 20000,
+            "temps": [
+                300,
+                500,
+                700,
+                900,
+                1200
+            ],
+            "press": [
+                0
+            ]
+        },
+        {
+            "_comment": "iter 29: repeat broadened exploration (auto-extended after list exhaustion at iter 25).",
+            "sys_idx": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5
+            ],
+            "trj_freq": 20,
+            "ensemble": "nvt",
+            "dt": 2.5e-05,
+            "nsteps": 20000,
+            "temps": [
+                300,
+                500,
+                700,
+                900,
+                1200
+            ],
+            "press": [
+                0
+            ]
+        },
+        {
+            "_comment": "iter 30: repeat broadened exploration (auto-extended after list exhaustion at iter 25).",
+            "sys_idx": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5
+            ],
+            "trj_freq": 20,
+            "ensemble": "nvt",
+            "dt": 2.5e-05,
+            "nsteps": 20000,
+            "temps": [
+                300,
+                500,
+                700,
+                900,
+                1200
+            ],
+            "press": [
+                0
+            ]
+        },
+        {
+            "_comment": "iter 31: repeat broadened exploration (auto-extended after list exhaustion at iter 25).",
+            "sys_idx": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5
+            ],
+            "trj_freq": 20,
+            "ensemble": "nvt",
+            "dt": 2.5e-05,
+            "nsteps": 20000,
+            "temps": [
+                300,
+                500,
+                700,
+                900,
+                1200
+            ],
+            "press": [
+                0
+            ]
+        },
+        {
+            "_comment": "iter 32: repeat broadened exploration (auto-extended after list exhaustion at iter 25).",
+            "sys_idx": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5
+            ],
+            "trj_freq": 20,
+            "ensemble": "nvt",
+            "dt": 2.5e-05,
+            "nsteps": 20000,
+            "temps": [
+                300,
+                500,
+                700,
+                900,
+                1200
+            ],
+            "press": [
+                0
+            ]
+        },
+        {
+            "_comment": "iter 33: repeat broadened exploration (auto-extended after list exhaustion at iter 25).",
+            "sys_idx": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5
+            ],
+            "trj_freq": 20,
+            "ensemble": "nvt",
+            "dt": 2.5e-05,
+            "nsteps": 20000,
+            "temps": [
+                300,
+                500,
+                700,
+                900,
+                1200
+            ],
+            "press": [
+                0
+            ]
+        }
+    ],
+    "fp_style": "pwscf",
+    "fp_task_max": 120,
+    "fp_task_min": 5,
+    "fp_pp_path": "/home/tomas.rojas_s/pseudo",
+    "fp_pp_files": [
+        "Al.pbe-n-kjpaw_psl.1.0.0.UPF",
+        "C.pbe-n-kjpaw_psl.1.0.0.UPF",
+        "Cl.pbe-n-kjpaw_psl.1.0.0.UPF",
+        "H.pbe-kjpaw_psl.1.0.0.UPF",
+        "N.pbe-n-kjpaw_psl.1.0.0.UPF",
+        "O.pbe-n-kjpaw_psl.1.0.0.UPF"
+    ],
+    "user_fp_params": {
+        "_comment": "used when user_fp_params key is present (user_input=True in make_pwscf_input)",
+        "control": {
+            "calculation": "scf",
+            "outdir": "./tmp/",
+            "tprnfor": true,
+            "tstress": false,
+            "etot_conv_thr": 1e-06,
+            "forc_conv_thr": 0.0,
+            "disk_io": "none"
+        },
+        "system": {
+            "ecutwfc": 47.0,
+            "ecutrho": 330.0,
+            "occupations": "smearing",
+            "smearing": "mp",
+            "degauss": 0.02,
+            "nosym": true
+        },
+        "electrons": {
+            "conv_thr": 1e-06,
+            "mixing_beta": 0.4,
+            "electron_maxstep": 200
+        },
+        "kspacing": 0.5
+    },
+    "sys_format": "lammps/lmp",
+    "model_devi_v_trust_lo": 0.5,
+    "model_devi_v_trust_hi": 10.0,
+    "_comment_trust_2026-09-09": "was 1.0/50.0: with iter-0 models the MD collapses within ~60 fs (T 700->9700 K, PE -700 eV) and frames up to devi 50 eV/A were sent to DFT -> Total force up to 3.8e4 Ry/Bohr, 14% SCF failures. 0.25/1.0 selects only pre-collapse frames; post_fp also drops max|F|>$DPGEN_FP_FMAX.",
+    "ratio_failed": 0.95,
+    "_comment_ratio_failed": "2026-09-10: iter-0 fp yielded 25/300 usable frames (collapsed structures); default 0.05 aborts. Lower back to ~0.2 once model_devi MD is stable."
+}

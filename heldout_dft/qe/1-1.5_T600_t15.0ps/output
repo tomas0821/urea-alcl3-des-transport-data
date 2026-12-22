@@ -1,0 +1,743 @@
+
+     Program PWSCF v.7.5 starts on 13Dec2026 at 19:35:25 
+
+     This program is part of the open-source Quantum ESPRESSO suite
+     for quantum simulation of materials; please cite
+         "P. Giannozzi et al., J. Phys.:Condens. Matter 21 395502 (2009);
+         "P. Giannozzi et al., J. Phys.:Condens. Matter 29 465901 (2017);
+         "P. Giannozzi et al., J. Chem. Phys. 152 154105 (2020);
+          URL http://www.quantum-espresso.org", 
+     in publications or presentations arising from this work. More details at
+     http://www.quantum-espresso.org/quote
+
+     Parallel version (MPI & OpenMP), running on      16 processor cores
+     Number of MPI processes:                16
+     Threads/MPI process:                     1
+
+     MPI processes distributed on     1 nodes
+     307860 MiB available memory on the printing compute node when the environment starts
+ 
+     Reading input from input
+
+     Current dimensions of program PWSCF are:
+     Max number of different atomic species (ntypx) = 10
+     Max number of k-points (npk) =  40000
+     Max angular momentum in pseudopotentials (lmaxx) =  4
+     file Al.pbe-n-kjpaw_psl.1.0.0.UPF: wavefunction(s)  3S 3P renormalized
+     file C.pbe-n-kjpaw_psl.1.0.0.UPF: wavefunction(s)  2S 2P renormalized
+     file Cl.pbe-n-kjpaw_psl.1.0.0.UPF: wavefunction(s)  3S 3P renormalized
+     file H.pbe-kjpaw_psl.1.0.0.UPF: wavefunction(s)  1S renormalized
+     file N.pbe-n-kjpaw_psl.1.0.0.UPF: wavefunction(s)  2S renormalized
+     file O.pbe-n-kjpaw_psl.1.0.0.UPF: wavefunction(s)  2S 2P renormalized
+
+     gamma-point specific algorithms are used
+ 
+     R & G space division:  proc/nbgrp/npool/nimage =      16
+     Subspace diagonalization in iterative solution of the eigenvalue problem:
+     one sub-group per band group will be used
+     scalapack distributed-memory algorithm (size of sub-group:  4*  4 procs)
+
+ 
+     Parallelization info
+     --------------------
+     sticks:   dense  smooth     PW     G-vecs:    dense   smooth      PW
+     Min        1123     640    160               113444    48788    6092
+     Max        1126     642    161               113450    48798    6101
+     Sum       17993   10245   2561              1815159   780647   97521
+ 
+     Using Slab Decomposition
+ 
+
+
+     bravais-lattice index     =            0
+     lattice parameter (alat)  =      26.1730  a.u.
+     unit-cell volume          =   17929.1481 (a.u.)^3
+     number of atoms/cell      =          140
+     number of atomic types    =            6
+     number of electrons       =       600.00
+     number of Kohn-Sham states=          360
+     kinetic-energy cutoff     =      47.0000  Ry
+     charge density cutoff     =     330.0000  Ry
+     scf convergence threshold =      1.0E-06
+     mixing beta               =       0.4000
+     number of iterations used =            8  plain     mixing
+     Exchange-correlation= SLA  PW   PBX  PBC
+                           (   1   4   3   4   0   0   0)
+
+     celldm(1)=  26.172998  celldm(2)=   0.000000  celldm(3)=   0.000000
+     celldm(4)=   0.000000  celldm(5)=   0.000000  celldm(6)=   0.000000
+
+     crystal axes: (cart. coord. in units of alat)
+               a(1) = (   1.000000   0.000000   0.000000 )  
+               a(2) = (   0.000000   0.999999   0.000000 )  
+               a(3) = (   0.000000   0.000000   0.999999 )  
+
+     reciprocal axes: (cart. coord. in units 2 pi/alat)
+               b(1) = (  1.000000  0.000000  0.000000 )  
+               b(2) = (  0.000000  1.000001  0.000000 )  
+               b(3) = (  0.000000  0.000000  1.000001 )  
+
+
+     PseudoPot. # 1 for Al read from file:
+     /home/tomas.rojas_s/pseudo/Al.pbe-n-kjpaw_psl.1.0.0.UPF
+     MD5 check sum: 502b6b27b9c6270cab5dd1084b96fa6d
+     Pseudo is Projector augmented-wave + core cor, Zval =  3.0
+     Generated using &quot;atomic&quot; code by A. Dal Corso  v.6.3
+     Shape of augmentation charge: PSQ
+     Using radial grid of 1135 points,  6 beta functions with: 
+                l(1) =   0
+                l(2) =   0
+                l(3) =   1
+                l(4) =   1
+                l(5) =   2
+                l(6) =   2
+     Q(r) pseudized with 0 coefficients 
+
+
+     PseudoPot. # 2 for C  read from file:
+     /home/tomas.rojas_s/pseudo/C.pbe-n-kjpaw_psl.1.0.0.UPF
+     MD5 check sum: 5f16ad9a65e90284d1d834d4ab3b0f7d
+     Pseudo is Projector augmented-wave + core cor, Zval =  4.0
+     Generated using &quot;atomic&quot; code by A. Dal Corso  v.6.3
+     Shape of augmentation charge: PSQ
+     Using radial grid of 1073 points,  4 beta functions with: 
+                l(1) =   0
+                l(2) =   0
+                l(3) =   1
+                l(4) =   1
+     Q(r) pseudized with 0 coefficients 
+
+
+     PseudoPot. # 3 for Cl read from file:
+     /home/tomas.rojas_s/pseudo/Cl.pbe-n-kjpaw_psl.1.0.0.UPF
+     MD5 check sum: 530da96d25dcb7781b0586ca00827062
+     Pseudo is Projector augmented-wave + core cor, Zval =  7.0
+     Generated using &quot;atomic&quot; code by A. Dal Corso  v.6.3
+     Shape of augmentation charge: PSQ
+     Using radial grid of 1157 points,  6 beta functions with: 
+                l(1) =   0
+                l(2) =   0
+                l(3) =   1
+                l(4) =   1
+                l(5) =   2
+                l(6) =   2
+     Q(r) pseudized with 0 coefficients 
+
+
+     PseudoPot. # 4 for H  read from file:
+     /home/tomas.rojas_s/pseudo/H.pbe-kjpaw_psl.1.0.0.UPF
+     MD5 check sum: d81a744832360e4a8af0b0b5b123bc2a
+     Pseudo is Projector augmented-wave, Zval =  1.0
+     Generated using &quot;atomic&quot; code by A. Dal Corso  v.6.3MaX
+     Shape of augmentation charge: PSQ
+     Using radial grid of  929 points,  2 beta functions with: 
+                l(1) =   0
+                l(2) =   0
+     Q(r) pseudized with 0 coefficients 
+
+
+     PseudoPot. # 5 for N  read from file:
+     /home/tomas.rojas_s/pseudo/N.pbe-n-kjpaw_psl.1.0.0.UPF
+     MD5 check sum: 14c48229446f9f2d411169a3abcbc3fa
+     Pseudo is Projector augmented-wave + core cor, Zval =  5.0
+     Generated using &quot;atomic&quot; code by A. Dal Corso  v.6.3
+     Shape of augmentation charge: PSQ
+     Using radial grid of 1085 points,  4 beta functions with: 
+                l(1) =   0
+                l(2) =   0
+                l(3) =   1
+                l(4) =   1
+     Q(r) pseudized with 0 coefficients 
+
+
+     PseudoPot. # 6 for O  read from file:
+     /home/tomas.rojas_s/pseudo/O.pbe-n-kjpaw_psl.1.0.0.UPF
+     MD5 check sum: e99d9cef9b487d1ca56f5b95ecd0fd7a
+     Pseudo is Projector augmented-wave + core cor, Zval =  6.0
+     Generated using &quot;atomic&quot; code by A. Dal Corso  v.6.3
+     Shape of augmentation charge: PSQ
+     Using radial grid of 1095 points,  4 beta functions with: 
+                l(1) =   0
+                l(2) =   0
+                l(3) =   1
+                l(4) =   1
+     Q(r) pseudized with 0 coefficients 
+
+
+     atomic species   valence    mass     pseudopotential
+     Al                3.00    26.98200     Al( 1.00)
+     C                 4.00    12.01100     C ( 1.00)
+     Cl                7.00    35.45300     Cl( 1.00)
+     H                 1.00     1.00800     H ( 1.00)
+     N                 5.00    14.00700     N ( 1.00)
+     O                 6.00    15.99900     O ( 1.00)
+
+     No symmetry found
+
+
+
+   Cartesian axes
+
+     site n.     atom                  positions (alat units)
+         1        Al     tau(   1) = (   0.5488603   0.7859191   0.1243409  )
+         2        Cl     tau(   2) = (   0.7372192   0.2700280   0.9321774  )
+         3        Cl     tau(   3) = (   0.6370658   0.6636417   0.1575448  )
+         4        Cl     tau(   4) = (   0.4261873   0.7817386   0.2272011  )
+         5        Al     tau(   5) = (   0.6880840   0.7720059   0.5953010  )
+         6        Cl     tau(   6) = (   0.5479578   0.7757387   0.6632713  )
+         7        Cl     tau(   7) = (   0.8371892   0.8381206   0.6342774  )
+         8        Cl     tau(   8) = (   0.7304323   0.5656652   0.9712383  )
+         9        Al     tau(   9) = (   0.5039922   0.0461061   0.5443008  )
+        10        Cl     tau(  10) = (   0.4898357   0.1880896   0.4868805  )
+        11        Cl     tau(  11) = (   0.4558195   0.0358480   0.6936984  )
+        12        Cl     tau(  12) = (   0.6631219   0.0318567   0.5297082  )
+        13        Al     tau(  13) = (   0.9026759   0.1347884   0.3257206  )
+        14        Cl     tau(  14) = (   0.8948565   0.1562466   0.1708306  )
+        15        Cl     tau(  15) = (   0.8416008   0.0081634   0.3960952  )
+        16        Cl     tau(  16) = (   0.6808379   0.7926193   0.4404456  )
+        17        Al     tau(  17) = (   0.1070522   0.8300919   0.2260632  )
+        18        Cl     tau(  18) = (   0.0115327   0.8941200   0.1274715  )
+        19        Cl     tau(  19) = (   0.2186900   0.9343939   0.2786489  )
+        20        Cl     tau(  20) = (   0.0127170   0.7670817   0.3380323  )
+        21        Al     tau(  21) = (   0.2921412   0.0092006   0.1435089  )
+        22        Cl     tau(  22) = (   0.4236747   0.9560977   0.4566845  )
+        23        Cl     tau(  23) = (   0.2137074   0.1479608   0.1573455  )
+        24        Cl     tau(  24) = (   0.4413640   0.0413695   0.1639036  )
+        25        Al     tau(  25) = (   0.4086792   0.4631833   0.3956173  )
+        26        Cl     tau(  26) = (   0.5132015   0.4161780   0.5054673  )
+        27        Cl     tau(  27) = (   0.2726114   0.3953436   0.4343490  )
+        28        Cl     tau(  28) = (   0.4578678   0.4215657   0.2577459  )
+        29        Al     tau(  29) = (   0.1741324   0.9236937   0.6381113  )
+        30        Cl     tau(  30) = (   0.1151041   0.2206445   0.6861296  )
+        31        Cl     tau(  31) = (   0.2354183   0.0564806   0.5810448  )
+        32        Cl     tau(  32) = (   0.2577957   0.8316803   0.7280497  )
+        33        Al     tau(  33) = (   0.8145541   0.6895288   0.9819385  )
+        34        Cl     tau(  34) = (   0.9459245   0.6877368   0.8949215  )
+        35        Cl     tau(  35) = (   0.1770139   0.1483067   0.9103581  )
+        36        Cl     tau(  36) = (   0.7461722   0.8259836   0.9696499  )
+        37        Al     tau(  37) = (   0.2357201   0.4836928   0.7532263  )
+        38        Cl     tau(  38) = (   0.2787687   0.5873711   0.8625969  )
+        39        Cl     tau(  39) = (   0.0870207   0.4467546   0.7590746  )
+        40        Cl     tau(  40) = (   0.2395013   0.5303710   0.6012561  )
+        41        Al     tau(  41) = (   0.6828863   0.2103991   0.7944966  )
+        42        Cl     tau(  42) = (   0.6956847   0.0605882   0.7863739  )
+        43        Cl     tau(  43) = (   0.6327172   0.2932747   0.6889050  )
+        44        Cl     tau(  44) = (   0.5366417   0.1840016   0.8940911  )
+        45        Al     tau(  45) = (   0.2037436   0.2524737   0.0242837  )
+        46        Cl     tau(  46) = (   0.8691672   0.6685608   0.1416150  )
+        47        Cl     tau(  47) = (   0.3270433   0.3303335   0.0348756  )
+        48        Cl     tau(  48) = (   0.0688569   0.3252498   0.0228154  )
+        49        Al     tau(  49) = (   0.5880671   0.3031721   0.9865811  )
+        50        Cl     tau(  50) = (   0.5947436   0.2478615   0.1262672  )
+        51        Cl     tau(  51) = (   0.8676077   0.4087427   0.1181272  )
+        52        Cl     tau(  52) = (   0.2507496   0.9109068   0.0397795  )
+        53        Al     tau(  53) = (   0.9679604   0.2748107   0.6611797  )
+        54        Cl     tau(  54) = (   0.8805317   0.1621347   0.6127932  )
+        55        Cl     tau(  55) = (   0.9649496   0.3720269   0.5442452  )
+        56        Cl     tau(  56) = (   0.8628929   0.3491932   0.7541216  )
+        57        Al     tau(  57) = (   0.8707918   0.5232772   0.2274393  )
+        58        Cl     tau(  58) = (   0.7529808   0.5454423   0.3274050  )
+        59        Cl     tau(  59) = (   0.5450373   0.4425698   0.9423144  )
+        60        Cl     tau(  60) = (   0.0063995   0.5067099   0.2940437  )
+        61        C      tau(  61) = (   0.4223599   0.6536086   0.4224191  )
+        62        O      tau(  62) = (   0.3650342   0.5883487   0.3952007  )
+        63        N      tau(  63) = (   0.5172231   0.6423929   0.3997753  )
+        64        N      tau(  64) = (   0.3847784   0.7304829   0.4743160  )
+        65        H      tau(  65) = (   0.5419290   0.6267836   0.3309183  )
+        66        H      tau(  66) = (   0.5553953   0.6996399   0.4309981  )
+        67        H      tau(  67) = (   0.3129301   0.7167328   0.4921512  )
+        68        H      tau(  68) = (   0.4025031   0.7999045   0.4873404  )
+        69        C      tau(  69) = (   0.7482877   0.2774547   0.3890578  )
+        70        O      tau(  70) = (   0.8165685   0.2144330   0.3918462  )
+        71        N      tau(  71) = (   0.7184252   0.3097056   0.4755507  )
+        72        N      tau(  72) = (   0.7002124   0.3104666   0.3124045  )
+        73        H      tau(  73) = (   0.7582443   0.2795074   0.5293984  )
+        74        H      tau(  74) = (   0.6757896   0.3617823   0.4967634  )
+        75        H      tau(  75) = (   0.6396694   0.3544957   0.3178586  )
+        76        H      tau(  76) = (   0.7282518   0.2834719   0.2510348  )
+        77        C      tau(  77) = (   0.1841265   0.6589284   0.1356743  )
+        78        O      tau(  78) = (   0.1740883   0.7315514   0.1923249  )
+        79        N      tau(  79) = (   0.1331675   0.6578692   0.0466601  )
+        80        N      tau(  80) = (   0.2371873   0.5791358   0.1600350  )
+        81        H      tau(  81) = (   0.0729458   0.7043777   0.0529018  )
+        82        H      tau(  82) = (   0.1145215   0.5936129   0.0187284  )
+        83        H      tau(  83) = (   0.2136164   0.5180643   0.1353942  )
+        84        H      tau(  84) = (   0.2690584   0.5746485   0.2275166  )
+        85        C      tau(  85) = (   0.7527209   0.5810730   0.6537747  )
+        86        O      tau(  86) = (   0.7202700   0.6479971   0.6044684  )
+        87        N      tau(  87) = (   0.8482072   0.5659988   0.6664164  )
+        88        N      tau(  88) = (   0.6892472   0.5171415   0.6899454  )
+        89        H      tau(  89) = (   0.8752610   0.4992370   0.6942825  )
+        90        H      tau(  90) = (   0.8889865   0.6239815   0.6582078  )
+        91        H      tau(  91) = (   0.6154040   0.5345630   0.6992117  )
+        92        H      tau(  92) = (   0.7196599   0.4670540   0.7358619  )
+        93        C      tau(  93) = (   0.4650685   0.8224746   0.9336430  )
+        94        O      tau(  94) = (   0.5202679   0.7845833  -0.0008251  )
+        95        N      tau(  95) = (   0.3839575   0.7794354   0.9110657  )
+        96        N      tau(  96) = (   0.5040240   0.8969142   0.8748856  )
+        97        H      tau(  97) = (   0.3543513   0.7207978   0.9447043  )
+        98        H      tau(  98) = (   0.3622147   0.7847638   0.8406694  )
+        99        H      tau(  99) = (   0.4669558   0.9454552   0.8348788  )
+       100        H      tau( 100) = (   0.5651771   0.9267911   0.8985748  )
+       101        C      tau( 101) = (   0.6587183   0.9073979   0.2356588  )
+       102        O      tau( 102) = (   0.6189606   0.8911237   0.1495232  )
+       103        N      tau( 103) = (   0.7489231   0.8724596   0.2475164  )
+       104        N      tau( 104) = (   0.6285692   0.9804945   0.2881614  )
+       105        H      tau( 105) = (   0.7903306   0.8904089   0.3029049  )
+       106        H      tau( 106) = (   0.7773993   0.8372326   0.1859994  )
+       107        H      tau( 107) = (   0.5694428   0.0152078   0.2580831  )
+       108        H      tau( 108) = (   0.6704741   0.0084595   0.3415175  )
+       109        C      tau( 109) = (   0.0284528   0.9577005   0.7930670  )
+       110        O      tau( 110) = (   0.0568303   0.9530147   0.7062218  )
+       111        N      tau( 111) = (   0.9490508   0.0128487   0.8120848  )
+       112        N      tau( 112) = (   0.0728808   0.9071812   0.8613478  )
+       113        H      tau( 113) = (   0.8950659   0.0193910   0.7562299  )
+       114        H      tau( 114) = (   0.9267911   0.0169002   0.8873981  )
+       115        H      tau( 115) = (   0.1306238   0.8647702   0.8451675  )
+       116        H      tau( 116) = (   0.0568507   0.9175566   0.9345817  )
+       117        C      tau( 117) = (   0.1036790   0.7478545   0.5370150  )
+       118        O      tau( 118) = (   0.1569340   0.7095264   0.4807773  )
+       119        N      tau( 119) = (   0.0262053   0.7187942   0.5919667  )
+       120        N      tau( 120) = (   0.1133403   0.8567197   0.5272909  )
+       121        H      tau( 121) = (   0.9679387   0.7574212   0.5959248  )
+       122        H      tau( 122) = (   0.0354933   0.6428427   0.5958136  )
+       123        H      tau( 123) = (   0.1618054   0.8588063   0.4716756  )
+       124        H      tau( 124) = (   0.0488636   0.8887482   0.5084001  )
+       125        C      tau( 125) = (   0.0902495   0.2063963   0.3592220  )
+       126        O      tau( 126) = (   0.0240597   0.1452995   0.3814030  )
+       127        N      tau( 127) = (   0.1771706   0.1891358   0.3958664  )
+       128        N      tau( 128) = (   0.0774771   0.2827015   0.3057973  )
+       129        H      tau( 129) = (   0.2455431   0.2188481   0.3774759  )
+       130        H      tau( 130) = (   0.1934000   0.1257336   0.4308039  )
+       131        H      tau( 131) = (   0.0115095   0.3042428   0.2908293  )
+       132        H      tau( 132) = (   0.1330852   0.3319320   0.3094702  )
+       133        C      tau( 133) = (   0.3452185   0.3144759   0.7169660  )
+       134        O      tau( 134) = (   0.3108168   0.3845300   0.7726268  )
+       135        N      tau( 135) = (   0.3637851   0.3250780   0.6240804  )
+       136        N      tau( 136) = (   0.3470553   0.2264184   0.7575872  )
+       137        H      tau( 137) = (   0.3919855   0.2676505   0.5927291  )
+       138        H      tau( 138) = (   0.3385009   0.3753215   0.5799228  )
+       139        H      tau( 139) = (   0.3607483   0.1630827   0.7139451  )
+       140        H      tau( 140) = (   0.3051865   0.2247657   0.8195721  )
+
+     number of k points=     1  Methfessel-Paxton smearing, width (Ry)=  0.0200
+                       cart. coord. in units 2pi/alat
+        k(    1) = (   0.0000000   0.0000000   0.0000000), wk =   2.0000000
+
+     Dense  grid:   907580 G-vectors     FFT dimensions: ( 160, 160, 160)
+
+     Smooth grid:   390324 G-vectors     FFT dimensions: ( 120, 120, 120)
+
+     Estimated max dynamical RAM per process >     420.61 MB
+
+     Estimated total dynamical RAM >       6.57 GB
+
+     Check: negative core charge=   -0.000003
+
+     Initial potential from superposition of free atoms
+
+     starting charge     599.9643, renormalised to     600.0000
+     Starting wfcs are  440 randomized atomic wfcs
+     Checking if some PAW data can be deallocated... 
+
+     total cpu time spent up to now is        4.0 secs
+
+     Self-consistent Calculation
+
+     iteration #  1     ecut=    47.00 Ry     beta= 0.40
+     Davidson diagonalization with overlap
+     ethr =  1.00E-02,  avg # of iterations =  4.0
+
+     total cpu time spent up to now is       10.3 secs
+
+     total energy              =   -5379.90105244 Ry
+     estimated scf accuracy    <      12.41128963 Ry
+
+     iteration #  2     ecut=    47.00 Ry     beta= 0.40
+     Davidson diagonalization with overlap
+     ethr =  2.07E-03,  avg # of iterations =  2.0
+
+     total cpu time spent up to now is       16.1 secs
+
+     total energy              =   -5382.13991256 Ry
+     estimated scf accuracy    <       1.13026806 Ry
+
+     iteration #  3     ecut=    47.00 Ry     beta= 0.40
+     Davidson diagonalization with overlap
+     ethr =  1.88E-04,  avg # of iterations =  6.0
+
+     total cpu time spent up to now is       23.9 secs
+
+     total energy              =   -5382.51897537 Ry
+     estimated scf accuracy    <       0.80119498 Ry
+
+     iteration #  4     ecut=    47.00 Ry     beta= 0.40
+     Davidson diagonalization with overlap
+     ethr =  1.34E-04,  avg # of iterations =  2.0
+
+     total cpu time spent up to now is       29.2 secs
+
+     total energy              =   -5382.51586640 Ry
+     estimated scf accuracy    <       0.21072462 Ry
+
+     iteration #  5     ecut=    47.00 Ry     beta= 0.40
+     Davidson diagonalization with overlap
+     ethr =  3.51E-05,  avg # of iterations =  8.0
+
+     total cpu time spent up to now is       36.7 secs
+
+     total energy              =   -5382.55725144 Ry
+     estimated scf accuracy    <       0.21455535 Ry
+
+     iteration #  6     ecut=    47.00 Ry     beta= 0.40
+     Davidson diagonalization with overlap
+     ethr =  3.51E-05,  avg # of iterations =  4.0
+
+     total cpu time spent up to now is       42.2 secs
+
+     total energy              =   -5382.56848977 Ry
+     estimated scf accuracy    <       0.02373933 Ry
+
+     iteration #  7     ecut=    47.00 Ry     beta= 0.40
+     Davidson diagonalization with overlap
+     ethr =  3.96E-06,  avg # of iterations = 31.0
+
+     total cpu time spent up to now is       54.2 secs
+
+     total energy              =   -5382.58628208 Ry
+     estimated scf accuracy    <       0.03444891 Ry
+
+     iteration #  8     ecut=    47.00 Ry     beta= 0.40
+     Davidson diagonalization with overlap
+     ethr =  3.96E-06,  avg # of iterations =  4.0
+
+     total cpu time spent up to now is       60.1 secs
+
+     total energy              =   -5382.58491348 Ry
+     estimated scf accuracy    <       0.00863266 Ry
+
+     iteration #  9     ecut=    47.00 Ry     beta= 0.40
+     Davidson diagonalization with overlap
+     ethr =  1.44E-06,  avg # of iterations =  5.0
+
+     total cpu time spent up to now is       66.7 secs
+
+     total energy              =   -5382.58835507 Ry
+     estimated scf accuracy    <       0.00053278 Ry
+
+     iteration # 10     ecut=    47.00 Ry     beta= 0.40
+     Davidson diagonalization with overlap
+     ethr =  8.88E-08,  avg # of iterations =  2.0
+
+     total cpu time spent up to now is       72.1 secs
+
+     total energy              =   -5382.58838629 Ry
+     estimated scf accuracy    <       0.00007438 Ry
+
+     iteration # 11     ecut=    47.00 Ry     beta= 0.40
+     Davidson diagonalization with overlap
+     ethr =  1.24E-08,  avg # of iterations =  5.0
+
+     total cpu time spent up to now is       79.3 secs
+
+     total energy              =   -5382.58842756 Ry
+     estimated scf accuracy    <       0.00001987 Ry
+
+     iteration # 12     ecut=    47.00 Ry     beta= 0.40
+     Davidson diagonalization with overlap
+     ethr =  3.31E-09,  avg # of iterations =  4.0
+
+     total cpu time spent up to now is       84.8 secs
+
+     total energy              =   -5382.58842821 Ry
+     estimated scf accuracy    <       0.00000326 Ry
+
+     iteration # 13     ecut=    47.00 Ry     beta= 0.40
+     Davidson diagonalization with overlap
+     ethr =  5.43E-10,  avg # of iterations =  6.0
+
+     total cpu time spent up to now is       92.2 secs
+
+     total energy              =   -5382.58843022 Ry
+     estimated scf accuracy    <       0.00000237 Ry
+
+     iteration # 14     ecut=    47.00 Ry     beta= 0.40
+     Davidson diagonalization with overlap
+     ethr =  3.94E-10,  avg # of iterations =  2.0
+
+     total cpu time spent up to now is       97.5 secs
+
+     End of self-consistent calculation
+
+          k = 0.0000 0.0000 0.0000 ( 48761 PWs)   bands (ev):
+
+   -22.2912 -21.9226 -21.7897 -21.7579 -21.7334 -21.6459 -21.5012 -20.9191
+   -20.8510 -20.5772 -18.4643 -18.3953 -18.2074 -18.0708 -17.8123 -17.6245
+   -17.5956 -17.4711 -17.4673 -17.3675 -17.3313 -16.9781 -16.8720 -16.6856
+   -16.4049 -16.3162 -16.2988 -16.2193 -16.1034 -16.0317 -16.0057 -15.7195
+   -15.5261 -14.9244 -14.8866 -14.6370 -14.5210 -14.5034 -14.4502 -14.3520
+   -14.3018 -14.2079 -14.0204 -13.9258 -13.8611 -13.8224 -13.8157 -13.7969
+   -13.7317 -13.7229 -13.7045 -13.6765 -13.6692 -13.6605 -13.6417 -13.6075
+   -13.5566 -13.5459 -13.4977 -13.4417 -13.3853 -13.3606 -13.2886 -13.2727
+   -13.2642 -13.2108 -13.1603 -13.0671 -13.0636 -13.0513 -12.9364 -12.7193
+   -12.6837 -12.5884 -12.4818 -11.0657 -10.6770 -10.5757 -10.0674  -9.9812
+    -9.9433  -9.8217  -9.7975  -9.7376  -9.6525  -9.1718  -8.9562  -8.8077
+    -8.7498  -8.7227  -8.7152  -8.7049  -8.6084  -8.5252  -8.4910  -8.2770
+    -8.2610  -8.2459  -8.2418  -8.1386  -8.0839  -8.0498  -7.8761  -7.8013
+    -7.5851  -7.4823  -6.9076  -6.7737  -6.7545  -6.6520  -6.5593  -6.5247
+    -6.4628  -6.4115  -6.3601  -6.3055  -6.2800  -6.0998  -6.0738  -6.0655
+    -6.0329  -6.0064  -5.9831  -5.9613  -5.9410  -5.8727  -5.8618  -5.5811
+    -5.5694  -5.5412  -5.4935  -5.4217  -5.4147  -5.3268  -5.2819  -5.2414
+    -5.1703  -5.1262  -5.0486  -5.0046  -4.7875  -4.6728  -4.5890  -4.4974
+    -4.3192  -4.2552  -4.1839  -4.0932  -4.0556  -4.0054  -3.9385  -3.8716
+    -3.8135  -3.7949  -3.7591  -3.6876  -3.6337  -3.6092  -3.5475  -3.4760
+    -3.4391  -3.3963  -3.3329  -3.2714  -3.1949  -3.1122  -3.0739  -3.0432
+    -3.0247  -2.9999  -2.9789  -2.9236  -2.9152  -2.8876  -2.8536  -2.8256
+    -2.8174  -2.7936  -2.7762  -2.7187  -2.6878  -2.6523  -2.6378  -2.6025
+    -2.5919  -2.5550  -2.5390  -2.5250  -2.5083  -2.4926  -2.4841  -2.4425
+    -2.3954  -2.3768  -2.3461  -2.3152  -2.2994  -2.2600  -2.2305  -2.2153
+    -2.1724  -2.1660  -2.1496  -2.1048  -2.0897  -2.0776  -2.0438  -2.0387
+    -2.0245  -1.9999  -1.9622  -1.9462  -1.9308  -1.9122  -1.8939  -1.8784
+    -1.8456  -1.8442  -1.8227  -1.7858  -1.7621  -1.7386  -1.7121  -1.6906
+    -1.6716  -1.6574  -1.6373  -1.6016  -1.5948  -1.5913  -1.5794  -1.5688
+    -1.5373  -1.5079  -1.5059  -1.4659  -1.4471  -1.4289  -1.4212  -1.3940
+    -1.3876  -1.3729  -1.3565  -1.3355  -1.3225  -1.3149  -1.2949  -1.2855
+    -1.2606  -1.2470  -1.2262  -1.2212  -1.1938  -1.1659  -1.1592  -1.1434
+    -1.1365  -1.1178  -1.0890  -1.0739  -1.0638  -1.0484  -1.0349  -1.0086
+    -0.9850  -0.9736  -0.9552  -0.9345  -0.9321  -0.9057  -0.8949  -0.8844
+    -0.8620  -0.8442  -0.7849  -0.7578  -0.7476  -0.7291  -0.7053  -0.6685
+    -0.6425  -0.6294  -0.6077  -0.5515  -0.5058  -0.4829  -0.4192  -0.3854
+    -0.3398  -0.2674  -0.2176  -0.1788  -0.1731  -0.1355  -0.1194  -0.1054
+    -0.0088   0.0869   0.1281   0.2466   3.5758   3.7028   4.0621   4.2043
+     4.3981   4.5763   4.5897   4.6716   4.7122   4.7686   4.8358   4.8907
+     4.9722   5.0868   5.1712   5.2435   5.3006   5.3472   5.4080   5.4899
+     5.6249   5.6360   5.6750   5.7785   5.8274   5.8345   5.8883   5.9403
+     5.9850   6.0156   6.1136   6.1464   6.1659   6.1845   6.2576   6.2732
+     6.3212   6.3342   6.4420   6.4773   6.5316   6.5458   6.5945   6.6132
+     6.6404   6.7067   6.7383   6.8122   6.8218   6.8560   6.8959   6.9063
+     6.9209   6.9669   7.0116   7.0500   7.0970   7.1077   7.1949   7.2159
+
+     the Fermi energy is     2.2918 ev
+
+!    total energy              =   -5382.58842980 Ry
+     total all-electron energy =    -53331.902153 Ry
+     estimated scf accuracy    <       0.00000069 Ry
+     smearing contrib. (-TS)   =       0.00000000 Ry
+     internal energy E=F+TS    =   -5382.58842980 Ry
+
+     The total energy is F=E-TS. E is the sum of the following terms:
+     one-electron contribution =   -1447.31072685 Ry
+     hartree contribution      =     952.72130342 Ry
+     xc contribution           =    -792.35234198 Ry
+     ewald contribution        =   -1213.74427267 Ry
+     one-center paw contrib.   =   -2881.90239172 Ry
+
+     convergence has been achieved in  14 iterations
+
+     Forces acting on atoms (cartesian axes, Ry/au):
+
+     atom    1 type  1   force =     0.00132289   -0.01531727    0.01865040
+     atom    2 type  3   force =     0.03784169    0.01480308    0.00380163
+     atom    3 type  3   force =    -0.03153824    0.00948343    0.00485137
+     atom    4 type  3   force =     0.01146865    0.00561401   -0.03219310
+     atom    5 type  1   force =     0.03542551    0.00773098   -0.01791051
+     atom    6 type  3   force =     0.02193521    0.00946611   -0.00118553
+     atom    7 type  3   force =    -0.04783323   -0.00706441    0.00397330
+     atom    8 type  3   force =     0.00104745   -0.00753247   -0.02588736
+     atom    9 type  1   force =     0.06841594    0.02516139    0.02361710
+     atom   10 type  3   force =    -0.01691275    0.00481240   -0.00722239
+     atom   11 type  3   force =     0.00309554   -0.00176582   -0.00719554
+     atom   12 type  3   force =    -0.04194402   -0.00924663    0.01657719
+     atom   13 type  1   force =    -0.03846331    0.00480190    0.03966874
+     atom   14 type  3   force =     0.00608438   -0.00828833    0.03500544
+     atom   15 type  3   force =     0.03797650    0.00278723   -0.01623330
+     atom   16 type  3   force =    -0.00056971   -0.00035790    0.02343940
+     atom   17 type  1   force =    -0.05341092   -0.00280222    0.04018718
+     atom   18 type  3   force =    -0.00433327    0.01180663   -0.01789177
+     atom   19 type  3   force =     0.00525892    0.01036227    0.00856486
+     atom   20 type  3   force =     0.01720227    0.03129760   -0.02756447
+     atom   21 type  1   force =     0.02124935    0.01152676    0.02726903
+     atom   22 type  3   force =    -0.02502922   -0.03773711   -0.03408940
+     atom   23 type  3   force =    -0.00701002   -0.00425609    0.00741749
+     atom   24 type  3   force =    -0.03265858    0.00119990   -0.00946514
+     atom   25 type  1   force =    -0.00452970   -0.01506724    0.02420973
+     atom   26 type  3   force =    -0.00992223    0.03891795   -0.02477784
+     atom   27 type  3   force =     0.00201697   -0.01158588   -0.03805669
+     atom   28 type  3   force =     0.00275105    0.00379396   -0.01143429
+     atom   29 type  1   force =    -0.05848849    0.05296775    0.02307348
+     atom   30 type  3   force =    -0.04065525    0.01057120    0.00207856
+     atom   31 type  3   force =    -0.01552848   -0.04406927    0.00969954
+     atom   32 type  3   force =    -0.00542909   -0.00000596   -0.01989387
+     atom   33 type  1   force =     0.02656682   -0.01129888   -0.00269454
+     atom   34 type  3   force =    -0.01262468    0.00110685    0.01268663
+     atom   35 type  3   force =     0.02348393   -0.00223767    0.01431370
+     atom   36 type  3   force =     0.00960240    0.00634960    0.00073844
+     atom   37 type  1   force =    -0.01614627    0.02744954   -0.02949824
+     atom   38 type  3   force =    -0.00459830   -0.00801414   -0.00671717
+     atom   39 type  3   force =    -0.01226922    0.01178501    0.02567415
+     atom   40 type  3   force =     0.01288855    0.01855656    0.03984793
+     atom   41 type  1   force =     0.00077482   -0.05027581    0.06463853
+     atom   42 type  3   force =     0.02869349   -0.01824636   -0.00453868
+     atom   43 type  3   force =    -0.03275504    0.04264411   -0.05322816
+     atom   44 type  3   force =    -0.01950465    0.00989747   -0.00356698
+     atom   45 type  1   force =    -0.07223375   -0.03762721   -0.03792659
+     atom   46 type  3   force =     0.02093675    0.00649049   -0.00181538
+     atom   47 type  3   force =     0.04514628    0.02904307    0.00462151
+     atom   48 type  3   force =     0.01518080    0.00802249    0.01873359
+     atom   49 type  1   force =    -0.01137194    0.00057414   -0.01177258
+     atom   50 type  3   force =    -0.00764951    0.00072357    0.01394633
+     atom   51 type  3   force =    -0.01360684    0.02466507    0.02719563
+     atom   52 type  3   force =    -0.00491254   -0.00751358   -0.02251645
+     atom   53 type  1   force =     0.04411569    0.01081273    0.00045317
+     atom   54 type  3   force =    -0.02459200   -0.05132625   -0.00196861
+     atom   55 type  3   force =     0.01245963    0.02627278   -0.03322506
+     atom   56 type  3   force =     0.00615944   -0.00489367    0.02874821
+     atom   57 type  1   force =    -0.03051720   -0.01595230   -0.02378965
+     atom   58 type  3   force =     0.02291092   -0.00796167   -0.00884460
+     atom   59 type  3   force =    -0.00781282   -0.01968820    0.00451390
+     atom   60 type  3   force =     0.01693401    0.00856259    0.01004861
+     atom   61 type  2   force =     0.03999833    0.10597867    0.00718800
+     atom   62 type  6   force =    -0.05133153   -0.06644036   -0.01150567
+     atom   63 type  5   force =     0.00731622    0.07811146    0.04787069
+     atom   64 type  5   force =    -0.05280178   -0.11438049   -0.02124524
+     atom   65 type  4   force =    -0.02119433   -0.00412554    0.01565442
+     atom   66 type  4   force =     0.01340747   -0.02853581   -0.02402449
+     atom   67 type  4   force =     0.02875097   -0.00092006   -0.00761922
+     atom   68 type  4   force =     0.04998118    0.01270197   -0.01290436
+     atom   69 type  2   force =    -0.06190412    0.05052484    0.06903310
+     atom   70 type  6   force =     0.03296330   -0.00116560   -0.06255361
+     atom   71 type  5   force =     0.09714735   -0.08551506    0.01690850
+     atom   72 type  5   force =     0.02619352   -0.02409833   -0.00416758
+     atom   73 type  4   force =    -0.00144573    0.00112583    0.00884284
+     atom   74 type  4   force =    -0.05343615    0.05555036   -0.01458074
+     atom   75 type  4   force =     0.03357250   -0.02283649   -0.01140154
+     atom   76 type  4   force =    -0.02125633    0.01520161   -0.03679931
+     atom   77 type  2   force =    -0.05618103   -0.06555771   -0.05049578
+     atom   78 type  6   force =     0.05701675   -0.04202045   -0.02896279
+     atom   79 type  5   force =     0.00396451    0.06962396    0.11844239
+     atom   80 type  5   force =     0.00873955    0.12890588    0.05258310
+     atom   81 type  4   force =     0.03722780   -0.03053722   -0.02153846
+     atom   82 type  4   force =     0.00414801   -0.02631031   -0.01803735
+     atom   83 type  4   force =    -0.01942474   -0.08407065   -0.04727392
+     atom   84 type  4   force =    -0.01090032    0.01565256   -0.02308661
+     atom   85 type  2   force =     0.02020732   -0.09573540    0.05357327
+     atom   86 type  6   force =    -0.02503407    0.10412876   -0.05494142
+     atom   87 type  5   force =    -0.03112304   -0.07037199    0.01927104
+     atom   88 type  5   force =    -0.02296435   -0.02046381    0.04120774
+     atom   89 type  4   force =    -0.01966605    0.06000887   -0.01584060
+     atom   90 type  4   force =     0.03339121    0.02558366   -0.00814048
+     atom   91 type  4   force =     0.06622510   -0.01267929   -0.01795942
+     atom   92 type  4   force =    -0.02561431    0.00919025   -0.00854931
+     atom   93 type  2   force =     0.10043347    0.04482375   -0.04999913
+     atom   94 type  6   force =    -0.02177665    0.03000429    0.01830769
+     atom   95 type  5   force =    -0.04143148   -0.00563619   -0.04729123
+     atom   96 type  5   force =    -0.05138610   -0.07677648    0.07673533
+     atom   97 type  4   force =     0.02404383    0.00564947    0.00773501
+     atom   98 type  4   force =    -0.00765634    0.00989969    0.01135778
+     atom   99 type  4   force =    -0.02881933   -0.01111341   -0.01366638
+     atom  100 type  4   force =     0.03585942   -0.00031769    0.01795859
+     atom  101 type  2   force =     0.10868289    0.04337687   -0.09244800
+     atom  102 type  6   force =    -0.02742981   -0.01627017    0.04637846
+     atom  103 type  5   force =    -0.04771223   -0.06111891   -0.10151208
+     atom  104 type  5   force =    -0.06002829    0.00701862   -0.01123258
+     atom  105 type  4   force =     0.03123782    0.01241051    0.03797542
+     atom  106 type  4   force =    -0.02054170    0.01932215    0.06114181
+     atom  107 type  4   force =     0.01920582   -0.00660798    0.03534773
+     atom  108 type  4   force =    -0.00571042    0.00377274    0.01293002
+     atom  109 type  2   force =    -0.05080659    0.01745649    0.02059974
+     atom  110 type  6   force =     0.06435773   -0.02040956   -0.09129170
+     atom  111 type  5   force =    -0.03955434   -0.01192869    0.05067730
+     atom  112 type  5   force =    -0.00471257    0.01200396    0.08032119
+     atom  113 type  4   force =     0.05901545    0.00384417    0.05815369
+     atom  114 type  4   force =     0.01321704   -0.00828046   -0.10060230
+     atom  115 type  4   force =     0.00101679    0.00824301   -0.00292777
+     atom  116 type  4   force =     0.00685239   -0.01272238   -0.04615999
+     atom  117 type  2   force =    -0.09702601    0.08264301   -0.01529411
+     atom  118 type  6   force =     0.05566479   -0.08531013    0.01547375
+     atom  119 type  5   force =     0.21719450   -0.13236026   -0.04550302
+     atom  120 type  5   force =     0.00898633    0.01379555    0.05549532
+     atom  121 type  4   force =    -0.09617118    0.05060295    0.01986582
+     atom  122 type  4   force =    -0.04794223    0.04896820    0.00758375
+     atom  123 type  4   force =    -0.01013827    0.01636274   -0.01523079
+     atom  124 type  4   force =     0.00181673    0.00317259   -0.00387451
+     atom  125 type  2   force =     0.04410381   -0.04373915    0.04457730
+     atom  126 type  6   force =    -0.06770196   -0.01201613   -0.03168802
+     atom  127 type  5   force =     0.12314124   -0.02960849    0.00670795
+     atom  128 type  5   force =     0.06258847    0.04063247   -0.01508877
+     atom  129 type  4   force =    -0.07755809    0.01237493    0.00265865
+     atom  130 type  4   force =    -0.03649503    0.00676537    0.00274904
+     atom  131 type  4   force =    -0.04948022    0.03365935   -0.02083288
+     atom  132 type  4   force =    -0.02568113    0.00296023   -0.00921953
+     atom  133 type  2   force =    -0.08054140    0.00589876    0.02436005
+     atom  134 type  6   force =     0.03868907   -0.03950553   -0.02792586
+     atom  135 type  5   force =     0.01246785   -0.01225033    0.06814071
+     atom  136 type  5   force =     0.01282643   -0.01896776   -0.02045280
+     atom  137 type  4   force =     0.02490339   -0.04469071   -0.04117578
+     atom  138 type  4   force =    -0.01636812    0.04941784   -0.01033652
+     atom  139 type  4   force =    -0.01607181    0.06171663    0.05633684
+     atom  140 type  4   force =     0.02236826   -0.02361831   -0.01990326
+
+     Total force =     0.803700     Total SCF correction =     0.000953
+
+
+     Computing stress (Cartesian axis) and pressure
+
+          total   stress  (Ry/bohr**3)                   (kbar)     P=        9.80
+   0.00002258   0.00002262   0.00003912            3.32        3.33        5.76
+   0.00002262   0.00011792   0.00000920            3.33       17.35        1.35
+   0.00003912   0.00000920   0.00005931            5.76        1.35        8.72
+
+     Message from routine punch:
+     Nothing written, as per user request (disk_io='none')
+ 
+     init_run     :      3.44s CPU      3.73s WALL (       1 calls)
+     electrons    :     88.47s CPU     93.51s WALL (       1 calls)
+     forces       :      1.55s CPU      1.76s WALL (       1 calls)
+     stress       :      7.19s CPU      7.42s WALL (       1 calls)
+
+     Called by init_run:
+     wfcinit      :      0.98s CPU      1.04s WALL (       1 calls)
+     potinit      :      1.64s CPU      1.75s WALL (       1 calls)
+     hinit0       :      0.16s CPU      0.18s WALL (       1 calls)
+
+     Called by electrons:
+     c_bands      :     47.51s CPU     48.91s WALL (      14 calls)
+     sum_band     :     11.59s CPU     13.45s WALL (      14 calls)
+     v_of_rho     :      1.38s CPU      1.64s WALL (      15 calls)
+     newd         :      6.61s CPU      8.05s WALL (      15 calls)
+     PAW_pot      :     22.98s CPU     23.18s WALL (      15 calls)
+     mix_rho      :      0.27s CPU      0.31s WALL (      14 calls)
+
+     Called by c_bands:
+     init_us_2    :      0.96s CPU      0.98s WALL (      30 calls)
+     regterg      :     43.81s CPU     45.18s WALL (      15 calls)
+
+     Called by *egterg:
+     rdiaghg      :      2.26s CPU      2.57s WALL (     100 calls)
+     h_psi        :     23.85s CPU     24.30s WALL (     101 calls)
+     s_psi        :      5.06s CPU      5.09s WALL (     101 calls)
+     g_psi        :      0.11s CPU      0.11s WALL (      85 calls)
+
+     Called by h_psi:
+     h_psi:calbec :      5.15s CPU      5.17s WALL (     101 calls)
+     vloc_psi     :     13.46s CPU     13.84s WALL (     101 calls)
+                                        0.00s GPU  (     101 calls)
+     add_vuspsi   :      5.04s CPU      5.08s WALL (     101 calls)
+
+     General routines
+     calbec       :      8.36s CPU      8.39s WALL (     132 calls)
+     fft          :      1.08s CPU      1.43s WALL (     183 calls)
+     ffts         :      0.05s CPU      0.06s WALL (      29 calls)
+     fftw         :     11.14s CPU     11.45s WALL (   18636 calls)
+     interpolate  :      0.11s CPU      0.14s WALL (      15 calls)
+ 
+     Parallel routines
+ 
+     PWSCF        :   1m40.94s CPU   1m46.73s WALL
+
+ 
+   This run was terminated on:  19:37:11  13Dec2026            
+
+=------------------------------------------------------------------------------=
+   JOB DONE.
+=------------------------------------------------------------------------------=

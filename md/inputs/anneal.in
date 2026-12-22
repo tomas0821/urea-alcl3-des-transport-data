@@ -1,0 +1,25 @@
+# Stage 4a anneal (drafted 2026-12-10): the 1056/1120-atom cell at ${Tann} K with the stage-2b potential.
+# Restarts every 10 ps (snap_<step>.bin) are the starting states of the production replicas, so replicas no
+# longer share one tiled frame. Committee force deviation (models 0-3, per atom) every 0.1 ps is the first
+# part of the stage-3 gate. Type order of the production restarts: Al Cl C H N O.
+units           metal
+atom_style      atomic
+boundary        p p p
+read_restart    ${start}
+pair_style      deepmd ${m0} ${m1} ${m2} ${m3} out_freq 4000 out_file devi_anneal.out atomic
+pair_coeff      * * Al Cl C H N O
+neighbor        3.0 bin
+neigh_modify    delay 0 every 1 check yes
+timestep        0.000025                 # 0.025 fs
+reset_timestep  0
+velocity        all create ${Tann} ${seed} dist gaussian
+compute         T all temp
+thermo_style    custom step c_T press pe ke etotal
+thermo          20000
+thermo_modify   flush yes temp T
+fix             NVT all nvt temp ${Tann} ${Tann} ${tdamp}
+dump            d all custom 100000 anneal.lammpstrj id type x y z
+dump_modify     d sort id
+restart         400000 snap_*.bin        # every 10 ps
+run             ${nsteps}
+write_restart   anneal_final.bin

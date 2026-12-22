@@ -1,0 +1,5 @@
+__pycache__/
+*.pyc
+analysis/results_rerun/
+analysis/extra/out_rms/
+analysis/production_v3

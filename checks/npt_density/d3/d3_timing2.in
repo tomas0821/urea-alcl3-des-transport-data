@@ -1,0 +1,28 @@
+# D3 timing, second try (2026-12-21). Variants: extra = none | epair | ppair; d3only = yes runs D3 alone (run 0) to check
+# its pressure against simple-dftd3 (-8.87 kbar on this configuration). Vars: start extra d3only rc cnc m0..m3
+units           metal
+atom_style      atomic
+boundary        p p p
+read_restart    ${start}
+if "${d3only} == yes" then &
+  "pair_style dispersion/d3 bj pbe ${rc} ${cnc}" &
+  "pair_coeff * * Al Cl C H N O" &
+else &
+  "pair_style hybrid/overlay deepmd ${m0} ${m1} ${m2} ${m3} out_freq 50 out_file devi.out atomic dispersion/d3 bj pbe ${rc} ${cnc}" &
+  "pair_modify neigh/trim yes" &
+  "pair_coeff * * deepmd Al Cl C H N O" &
+  "pair_coeff * * dispersion/d3 Al Cl C H N O"
+neighbor        2.0 bin
+neigh_modify    delay 0 every 1 check yes one 15000 page 150000
+timestep        0.0005
+reset_timestep  0
+compute         T all temp
+compute         V all pressure NULL virial
+thermo_style    custom step c_T press c_V pe vol
+if "${extra} == epair" then "compute ED all pair dispersion/d3" "thermo_style custom step c_T press c_V pe c_ED vol"
+if "${extra} == ppair" then "compute PD all pressure NULL pair/hybrid dispersion/d3" "thermo_style custom step c_T press c_V pe c_PD vol"
+thermo          10
+if "${d3only} == yes" then "run 0" "quit"
+fix             NVT all nvt temp 300 300 0.1
+run             10
+run             100

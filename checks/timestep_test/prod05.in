@@ -1,0 +1,35 @@
+# 0.5 fs production check (2026-12-21, follows the F012 timestep test). Same as production_v3/scripts/prod_piece.in
+# (one 125 ps piece from equil/equil_final.bin, t = 0 at the production start, same thermostat and outputs), with
+# dt = 0.5 fs and every sampling interval kept the same in time: msd.dat every 25 fs (10 samples 2.5 fs apart),
+# shear_pressures.dat every 2.5 fs, dump every 2.5 ps, committee deviation every 100 fs, thermo every 0.5 ps;
+# SACF from ave/correlate every step (0.5 fs; production 0.25 fs), 25 ps window, running average written every 25 ps.
+# Vars: start T m0..m3
+units           metal
+atom_style      atomic
+boundary        p p p
+read_restart    ${start}
+pair_style      deepmd ${m0} ${m1} ${m2} ${m3} out_freq 200 out_file devi.out atomic
+pair_coeff      * * Al Cl C H N O
+neighbor        3.0 bin
+neigh_modify    delay 0 every 1 check yes
+timestep        0.0005                   # 0.5 fs
+reset_timestep  0
+compute         T all temp
+thermo_style    custom step c_T press pe ke etotal
+thermo          1000
+thermo_modify   flush yes temp T lost error
+fix             NVT all nvt temp ${T} ${T} 0.1
+compute         MSD all msd com yes
+fix             MSDOUT all ave/time 5 10 50 c_MSD[4] file msd.dat
+compute         P all pressure T
+variable        pxy equal c_P[4]
+variable        pxz equal c_P[5]
+variable        pyz equal c_P[6]
+fix             POUT all ave/time 5 1 5 v_pxy v_pxz v_pyz file shear_pressures.dat
+fix             S1 all ave/time 1 1 1 v_pxy v_pxz v_pyz file stress1.dat
+fix             CORR all ave/correlate 1 50000 50000 v_pxy v_pxz v_pyz type auto file shear_corr.dat ave running
+dump            d all custom 5000 dump.lammpstrj id type x y z
+dump_modify     d sort id
+restart         50000 restart_a.bin restart_b.bin
+run             250000
+write_restart   restart_final.bin

@@ -1,0 +1,20 @@
+# AlCl3/urea 1.3:1 system
+# 13 AlCl3 + 10 urea = 132 atoms
+# Box: 13.41 x 13.41 x 13.41 A^3
+# Target density: 1.602 g/cm^3 (Liu 2017, extrapolated to 298 K)
+# M_cell = 2334 g/mol
+
+tolerance 2.0
+filetype xyz
+output packed_1-1.3.xyz
+seed 42
+
+structure AlCl3.xyz
+  number 13
+  inside box 0. 0. 0. 13.41 13.41 13.41
+end structure
+
+structure urea.xyz
+  number 10
+  inside box 0. 0. 0. 13.41 13.41 13.41
+end structure

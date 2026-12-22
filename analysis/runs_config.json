@@ -1,0 +1,48 @@
+{
+ "_comment": "Repository copy of the project's runs_config.json: only the campaign of the paper (v3), with root and out_dir set for this repository's layout.",
+ "default_campaign": "v3",
+ "campaigns": {
+  "v3": {
+   "_comment": "Stage-4 production with the retrained potential (after the stage-3 gate). Tree layout written by the production job scripts: production_v3/<comp>/T<T>/r<NN>/ with run.json, log.lammps, shear_corr.dat, msd.dat. Only runs whose run.json has status 'complete' are used; T comes from run.json, not from the path.",
+   "layout": "tree",
+   "root": "../md/production",
+   "out_dir": "results_rerun",
+   "systems": {
+    "1:1.3": {
+     "L": 26.82,
+     "natoms": 1056
+    },
+    "1:1.5": {
+     "L": 27.7,
+     "natoms": 1120
+    }
+   },
+   "exclude": [],
+   "_comment_arrhenius_Tmin": "Decided 2026-12-20 (user, after the v3 analysis): fit D over 700-900 K (three points). The 600 K MSD is only 'onset' (RMS 5.9 / 5.3 A in 125 ps), so 600 K is shown as an open symbol with 300 and 500 K. Earlier choice (2026-12-10): 600-900 K, which gave 158 +- 40 vs 230 +- 21 meV, the gap driven by the 1:1.3 600 K point.",
+   "arrhenius_Tmin": 700,
+   "D_se_ref_Tmin": 900,
+   "thermostat_control": null,
+   "compare_v1": false,
+   "_comment_D_method": "Added 2026-12-21 (cold-round F003/F004, user OK to fold the multi-origin D into the pipeline): per-replica D from the stored frames (every 2.5 ps), averaged over all time origins, fitted over lags 1/4-1/2 of the run. The single-origin msd.dat D of the cold-round draft is kept in the JSON as D_single.",
+   "D_method": "multi_origin",
+   "D_window_frac": [
+    0.25,
+    0.5
+   ],
+   "_comment_eta_se_bootstrap": "Added 2026-12-21 (cold-round F008): eta SE of plateau and extrapolated points includes the SD of ln(eta_inf) over a replica bootstrap of the fit; arrhenius_report wls: Table 4 / Fig. 3 use the weighted Arrhenius fit of D (the unweighted fit of the three multi-origin 1:1.3 points is collinear and gives a meaningless SE of 0.3 meV).",
+   "eta_se_bootstrap": true,
+   "arrhenius_report": "wls",
+   "_comment_eta_se_anneal": "Added 2026-12-22 (cross-model F019, user OK 'as you recommend'): where every anneal (run.json start_state) seeds at least two runs of a (composition, T) group (the 12-run 300 and 500 K points), the relative SE of eta(t_max) also takes the anneal as the unit: SD of the anneal means / sqrt(number of anneals). The largest estimate is used, as before.",
+   "eta_se_anneal": true,
+   "_comment_fit_start_scan": "Added 2026-12-22 (cross-model F022): refit of the replica-mean running integral (ZOM, b = 1/2) from later fit starts, written to fitstart_v3.md; reported values unchanged.",
+   "_comment_b1_fit_start": "2026-12-22 (Deep Review, F035): the ZOM b = 1 alternative fit at 300/500 K starts at 0.1 ps; from 10 fs its fast component decays before the first fitted point (tau1 ~ 8 fs, alpha 0.97), so the fit is pinned to that point.",
+   "b1_fit_start_ps": 0.1,
+   "fit_start_scan_ps": [
+    0.1,
+    0.5,
+    1.0
+   ],
+   "_comment_species_D": "Added 2026-12-22 (cross-model F020): multi-origin D per species (Al, Cl, urea C) from the same frames and window as the all-atom D, written to species_D_v3.md."
+  }
+ }
+}

@@ -1,0 +1,9 @@
+# Data license
+
+All files in this repository except the scripts (`*.py`, `*.sh`, covered by `LICENSE`, MIT) are licensed under the
+Creative Commons Attribution 4.0 International License (CC BY 4.0).
+
+Copyright (c) 2026 José Javier Arce Solórzano, Andrés Díaz Pereira and Tomas Rojas.
+
+You may share and adapt the data for any purpose, provided you give appropriate credit, provide a link to the
+license and indicate if changes were made. Full text: https://creativecommons.org/licenses/by/4.0/legalcode

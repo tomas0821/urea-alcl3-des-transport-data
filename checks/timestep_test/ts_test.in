@@ -1,0 +1,31 @@
+# F012 timestep test (cold round 2026-12-20; submitted 2026-12-21). Starts from the end of a production run
+# (0.025 fs), runs 20 ps NVT at the production temperature and thermostat (Nose-Hoover, Tdamp 0.1 ps) with a
+# larger timestep, then 20 ps NVE from there. Same potential, committee and settings as production otherwise.
+# Vars: start T dt_ps nvt_steps nve_steps devi_every thermo_every dump_every m0..m3
+units           metal
+atom_style      atomic
+boundary        p p p
+read_restart    ${start}
+pair_style      deepmd ${m0} ${m1} ${m2} ${m3} out_freq ${devi_every} out_file devi.out atomic
+pair_coeff      * * Al Cl C H N O
+neighbor        3.0 bin
+neigh_modify    delay 0 every 1 check yes
+timestep        ${dt_ps}
+reset_timestep  0
+compute         T all temp
+compute         P all pressure T
+variable        pxy equal c_P[4]
+variable        pxz equal c_P[5]
+variable        pyz equal c_P[6]
+thermo_style    custom step c_T press pe ke etotal
+thermo          ${thermo_every}
+thermo_modify   flush yes temp T lost error
+fix             POUT all ave/time ${thermo_every} 1 ${thermo_every} v_pxy v_pxz v_pyz file shear_pressures.dat
+dump            d all custom ${dump_every} dump.lammpstrj id type x y z
+dump_modify     d sort id
+fix             NVT all nvt temp ${T} ${T} 0.1
+run             ${nvt_steps}
+unfix           NVT
+fix             NVE all nve
+run             ${nve_steps}
+write_restart   restart_final.bin

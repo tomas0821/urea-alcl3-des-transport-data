@@ -1,0 +1,30 @@
+# F018 (2026-12-21): density of the production potential at 1 bar. Isotropic Nose-Hoover NPT (Tdamp 0.1 ps as in
+# production, Pdamp 1 ps) from a production end state; optional pressure ramp from ${pstart} to 1 bar, then 1 bar.
+# The potential was trained at fixed volume only: watch devi.out. Stops (soft) if the volume doubles.
+# Vars: start T dt_ps pstart ramp_steps hold_steps every dump_every m0..m3
+units           metal
+atom_style      atomic
+boundary        p p p
+read_restart    ${start}
+pair_style      deepmd ${m0} ${m1} ${m2} ${m3} out_freq ${every} out_file devi.out atomic
+pair_coeff      * * Al Cl C H N O
+neighbor        3.0 bin
+neigh_modify    delay 0 every 1 check yes
+timestep        ${dt_ps}
+reset_timestep  0
+compute         T all temp
+variable        v equal vol
+variable        vmax equal $(2.0*vol)
+thermo_style    custom step c_T press pe etotal vol density
+thermo          ${every}
+thermo_modify   flush yes temp T lost error
+dump            d all custom ${dump_every} dump.lammpstrj id type x y z
+dump_modify     d sort id
+fix             EXPAND all halt 200 v_v > ${vmax} error soft message yes
+if "${ramp_steps} > 0" then &
+  "fix NPT all npt temp ${T} ${T} 0.1 iso ${pstart} 1.0 1.0" &
+  "run ${ramp_steps}" &
+  "unfix NPT"
+fix             NPT all npt temp ${T} ${T} 0.1 iso 1.0 1.0 1.0
+run             ${hold_steps}
+write_restart   restart_final.bin

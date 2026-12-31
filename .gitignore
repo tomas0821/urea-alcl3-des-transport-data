@@ -3,3 +3,5 @@ __pycache__/
 analysis/results_rerun/
 analysis/extra/out_rms/
 analysis/production_v3
+analysis/extension_1ns/results_rerun/
+analysis/figures/_pipeline_scratch/

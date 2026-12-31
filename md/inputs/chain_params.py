@@ -10,6 +10,9 @@ if T <= 300:
     p.update(PROD_PS=250, CORR_NREP=250000)
 else:
     p.update(PROD_PS=125, CORR_NREP=100000)
+import os
+if os.environ.get("PROD_PS_EXT"):    # 2026-12-24: extension of finished runs (1:1.3 500 K to 1 ns)
+    p["PROD_PS"] = int(os.environ["PROD_PS_EXT"])
 p["CORR_NFREQ"] = 10 * p["CORR_NREP"]
 assert p["PROD_PS"] % p["PIECE_PS"] == 0, "production must be a whole number of pieces"
 p["NPIECES"] = p["PROD_PS"] // p["PIECE_PS"]
